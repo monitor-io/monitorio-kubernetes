@@ -1,0 +1,25 @@
+apiVersion: skaffold/v2beta9
+kind: Config
+build:
+  local:
+    useBuildkit: true
+  artifacts:
+    - image: ghcr.io/monitor-io/monitorio-kubernetes
+      docker:
+        dockerfile: Dockerfile
+
+deploy:
+  helm:
+    releases:
+      - name: monitorio-kubernetes
+        chartPath: charts/monitorio-kubernetes
+        artifactOverrides:
+          image: ghcr.io/monitor-io/monitorio-kubernetes
+        valuesFiles: []
+        setValues:
+          imagePullPolicy: Never
+          credentials:
+            secretName: 'monitorio-secret'
+            secretKey: 'MONITORIO_API_KEY'
+        namespace: default
+        recreatePods: true

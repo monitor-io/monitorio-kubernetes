@@ -1,0 +1,9 @@
+charts/
+test-yaml/
+e2e-test/
+.gitignore
+Dockerfile
+Makefile
+skaffold.yaml
+*.md
+.github/

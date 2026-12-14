@@ -1,0 +1,16 @@
+FROM golang:1.26-alpine AS build
+
+RUN apk add --update git
+ENV GO111MODULE=on CGO_ENABLED=0
+WORKDIR /code/
+
+# Precache gomod dependencies, so we don't need to redownload on every build
+COPY go.mod go.sum /code/
+RUN go mod download
+
+COPY . /code/
+RUN go build -o /bin/monitorio-kubernetes
+
+FROM alpine:latest
+COPY --from=build /bin/monitorio-kubernetes /bin/monitorio-kubernetes
+ENTRYPOINT ["/bin/monitorio-kubernetes"]
