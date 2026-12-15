@@ -4,3 +4,6 @@ description: |
   Helm chart to deploy the Monitor.io Kubernetes agent to automatically monitor your CronJobs
 version: "1.0.0"
 appVersion: "1.0.0"
+home: https://monitor.io
+sources:
+  - https://github.com/monitor-io/monitorio-kubernetes
