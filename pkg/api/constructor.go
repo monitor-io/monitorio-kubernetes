@@ -7,7 +7,25 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"runtime"
+	"strings"
 )
+
+// userAgent is monitorio-kubernetes/<version> (go/<go-version>; <os>/<arch>). The version is the
+// APP_VERSION that the chart sets from its appVersion.
+func userAgent(version string) string {
+	if version == "" {
+		version = "unknown"
+	}
+	arch := runtime.GOARCH
+	switch arch {
+	case "amd64":
+		arch = "x86_64"
+	case "386":
+		arch = "x86"
+	}
+	return fmt.Sprintf("monitorio-kubernetes/%s (go/%s; %s/%s)", version, strings.TrimPrefix(runtime.Version(), "go"), runtime.GOOS, arch)
+}
 
 // Temporarily borrowed from https://github.com/cronitorio/cronitor-cli/blob/a5e2b681c89ff8fd5803551206d7ce9674122bd1/lib/cronitor.go#L44
 type CronitorApi struct {
@@ -56,7 +74,7 @@ func (c *CronitorApiError) Unwrap() error {
 func NewCronitorApi(apikey string, dryRun bool) CronitorApi {
 	return CronitorApi{
 		DryRun:         dryRun,
-		UserAgent:      fmt.Sprintf("monitorio-kubernetes/%s", os.Getenv("APP_VERSION")),
+		UserAgent:      userAgent(os.Getenv("APP_VERSION")),
 		ApiKey:         apikey,
 		IsAutoDiscover: true,
 	}
