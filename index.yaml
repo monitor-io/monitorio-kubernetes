@@ -2,6 +2,19 @@ apiVersion: v1
 entries:
   monitorio-kubernetes:
   - apiVersion: v1
+    appVersion: 1.1.0
+    created: "2026-12-16T03:10:33.99538834Z"
+    description: 'Helm chart to deploy the Monitor.io Kubernetes agent to automatically
+      monitor your CronJobs '
+    digest: 9ff13f8679039617e9f8ca152c250e305d4b3247427206cf9acdaf38482e4156
+    home: https://monitor.io
+    name: monitorio-kubernetes
+    sources:
+    - https://github.com/monitor-io/monitorio-kubernetes
+    urls:
+    - https://github.com/monitor-io/monitorio-kubernetes/releases/download/monitorio-kubernetes-1.1.0/monitorio-kubernetes-1.1.0.tgz
+    version: 1.1.0
+  - apiVersion: v1
     appVersion: 1.0.0
     created: "2026-12-15T00:14:43.376188086Z"
     description: 'Helm chart to deploy the Monitor.io Kubernetes agent to automatically
@@ -14,4 +27,4 @@ entries:
     urls:
     - https://github.com/monitor-io/monitorio-kubernetes/releases/download/monitorio-kubernetes-1.0.0/monitorio-kubernetes-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-15T00:14:43.376196371Z"
+generated: "2026-12-16T03:10:33.995396843Z"
