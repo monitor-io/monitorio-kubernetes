@@ -1,3 +1,13 @@
+<p>
+  <a href="https://monitor.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://cdn.cronitor.io/static/img/monitorio-logo-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://cdn.cronitor.io/static/img/monitorio-logo-light.svg">
+      <img alt="Monitor.io" src="https://cdn.cronitor.io/static/img/monitorio-logo-light.svg" width="222" height="28">
+    </picture>
+  </a>
+</p>
+
 # Monitor.io for Kubernetes
 
 ![Test](https://github.com/monitor-io/monitorio-kubernetes/actions/workflows/publish.yml/badge.svg)
@@ -5,7 +15,7 @@
 
 _Monitor.io's Kubernetes agent and integration_
 
-This repository contains the code and Helm chart for the Kubernetes agent for [Monitor.io](https://monitor.io), which provides simple monitoring for every type of application. The Monitor.io Kubernetes agent helps you automatically instrument, track, and monitor your Kubernetes `CronJob`s in the Monitor.io dashboard by automatically tracking every `CronJob` in Kubernetes and relaying related events like job successes and failures back to Monitor.io.
+[Monitor.io](https://monitor.io/) is production monitoring for developers and their agents — error tracking, cron and background job monitoring, uptime checks, heartbeats, web analytics, and status pages in one tool. This repository contains the Kubernetes agent and Helm chart, which automatically discovers and tracks every Kubernetes `CronJob` in your cluster and relays run status, metrics, and failures back to Monitor.io. See the [Monitor.io docs](https://monitor.io/docs) for full reference guides.
 
 Important note: by default, this chart enables Sentry for telemetry to help the Monitor.io team identify and debug issues with the agent. If you would like to turn this off, set `config.sentryEnabled` to `false` in your `values.yaml` override.
 
